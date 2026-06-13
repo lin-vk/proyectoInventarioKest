@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project basedir=".." default="default" name="SistemaEscolar-impl">
+    <property file="nbproject/private/config.properties"/>
+    <property file="nbproject/private/private.properties"/>
+    <property file="nbproject/project.properties"/>
+    <target name="default" depends="dist"/>
+    <target name="compile">
+        <mkdir dir="build/classes"/>
+        <javac srcdir="src" destdir="build/classes" includeantruntime="false" encoding="UTF-8"/>
+    </target>
+    <target name="dist" depends="compile">
+        <mkdir dir="dist"/>
+        <jar destfile="dist/SistemaEscolar.jar" basedir="build/classes">
+            <manifest>
+                <attribute name="Main-Class" value="sistemaescolar.Login"/>
+            </manifest>
+        </jar>
+    </target>
+    <target name="run" depends="dist">
+        <java jar="dist/SistemaEscolar.jar" fork="true"/>
+    </target>
+</project>
